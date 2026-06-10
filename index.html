@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SOC Tier 1 Analyst</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workbench" aria-label="SOC Tier 1 Analyst Workbench">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SOC Copilot MVP</p>
+            <h1>Tier-1 Alert Triage</h1>
+          </div>
+          <div class="status-strip" aria-label="Systemstatus">
+            <span><strong id="queueCount">0</strong> Cases</span>
+            <span><strong id="criticalCount">0</strong> kritisch</span>
+            <span><strong id="slaCount">0</strong> Eskalation</span>
+          </div>
+        </header>
+
+        <section class="alert-grid">
+          <aside class="queue-panel" aria-label="Alert Queue">
+            <div class="panel-head">
+              <h2>Case Queue</h2>
+              <div class="button-row">
+                <button id="loadSamples" type="button">Samples</button>
+                <button id="resetCases" type="button">Reset</button>
+              </div>
+            </div>
+            <div id="alertList" class="alert-list"></div>
+          </aside>
+
+          <section class="analysis-panel" aria-label="Analyse">
+            <div class="triage-header">
+              <div>
+                <p class="eyebrow">Aktiver Case</p>
+                <h2 id="caseTitle">Kein Alert ausgewählt</h2>
+              </div>
+              <div id="verdictBadge" class="verdict muted">Wartet</div>
+            </div>
+
+            <div class="score-row">
+              <div>
+                <span class="metric-label">Risiko</span>
+                <strong id="riskScore">--</strong>
+              </div>
+              <div>
+                <span class="metric-label">Confidence</span>
+                <strong id="confidenceScore">--</strong>
+              </div>
+              <div>
+                <span class="metric-label">MITRE</span>
+                <strong id="mitreTactic">--</strong>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Analysebereiche">
+              <button class="tab active" data-tab="summary" type="button">Summary</button>
+              <button class="tab" data-tab="evidence" type="button">Evidence</button>
+              <button class="tab" data-tab="playbook" type="button">Playbook</button>
+              <button class="tab" data-tab="decision" type="button">Decision</button>
+              <button class="tab" data-tab="case" type="button">Case Note</button>
+            </div>
+
+            <div id="summary" class="tab-panel active"></div>
+            <div id="evidence" class="tab-panel"></div>
+            <div id="playbook" class="tab-panel"></div>
+            <div id="decision" class="tab-panel"></div>
+            <div id="case" class="tab-panel"></div>
+          </section>
+
+          <aside class="input-panel" aria-label="Alert hinzufügen">
+            <div class="panel-head">
+              <h2>Alert Ingest</h2>
+              <button id="clearForm" type="button" aria-label="Formular leeren">Reset</button>
+            </div>
+            <form id="alertForm">
+              <label>
+                Titel
+                <input id="titleInput" required placeholder="Impossible travel for user">
+              </label>
+              <label>
+                Quelle
+                <select id="sourceInput">
+                  <option>SIEM</option>
+                  <option>EDR</option>
+                  <option>Identity</option>
+                  <option>Mail Security</option>
+                  <option>Cloud</option>
+                  <option>Firewall</option>
+                </select>
+              </label>
+              <label>
+                Asset / User
+                <input id="entityInput" required placeholder="maria.klein@example.com">
+              </label>
+              <label>
+                Rohdaten oder kurze Beschreibung
+                <textarea id="rawInput" required placeholder="Paste alert JSON, log lines, or investigation notes"></textarea>
+              </label>
+              <button class="primary" type="submit">Analysieren</button>
+            </form>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

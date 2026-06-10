@@ -1,0 +1,20 @@
+{
+  "name": "soc-tier1-analyst-mvp",
+  "version": "0.1.0",
+  "description": "A local SOC Tier 1 analyst triage workbench for explainable alert investigation practice.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check app.js && node --check server.mjs"
+  },
+  "keywords": [
+    "soc",
+    "security",
+    "incident-response",
+    "alert-triage",
+    "cybersecurity",
+    "vibe-coding"
+  ],
+  "author": "",
+  "license": "MIT"
+}
